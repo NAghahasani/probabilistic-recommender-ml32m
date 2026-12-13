@@ -1,0 +1,55 @@
+{
+  "config": {
+    "data_dir": "ml-32m",
+    "traits": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "epochs": 3,
+    "batch_size": 262144,
+    "lr": 0.02,
+    "reg_scale": 5.0,
+    "seed": 42,
+    "threads": 6,
+    "split": "random",
+    "max_users": null,
+    "skip_ablations": false,
+    "skip_anchors": false,
+    "bootstrap_draws": 1000
+  },
+  "data_sha256": {
+    "ratings.csv": "91159850e41ee59c86231165a688709647e2726cab2e7ba9faf04001bd5261ee",
+    "movies.csv": "b37ca1abc7798de741138ed252b62f69f7e37c84b8a8fab1b82d409b4c6c5cc2"
+  },
+  "split_sha256": {
+    "train": "879d90213c104a80530bf6a43d0909d87be7abcba87bf8ba70cf98f857b25e2e",
+    "validation": "f10a54b53e54a0c134407b0d7d64df655411f51a48ae1e468fd5293e10700cdd",
+    "test": "5f7cdd6ca8042da71a92d980220ac016c3548f8b35c9d8f6ae8e7fe50041c168"
+  },
+  "source_sha256": {
+    "data_utils.py": "154f9b6e895fe555451678643a4894f8bb7fdfb7618fd5812523642b5ddd60a3",
+    "evaluation.py": "c8a0db53be5f865aed445eecfee8458756262843695a5ce98836194f7c138f4e",
+    "features.py": "0c71174569c0ac07181686f570c4e743ec402315fbbc3550c4a6d8b90d2b5da5",
+    "large_data.py": "771f7ba2ab32e58ed8be29fe7b30540b2f59c8220f0751060c9f72ede16e1126",
+    "metrics.py": "9b6bedc2548706b140e92a0d78174b2b7cfb1fc8dec7520acb90eaeca1b2df35",
+    "models.py": "bb1412487927123550178043da2e58a1034d4169ec964f8cf481d49d332719c0",
+    "reporting.py": "7426a49d3ac3882d15aab0410b2ccd2e197814df180e3c4d315ad8b96a7ac0f0",
+    "run_experiments.py": "26c9dcd4ed3e42786d66a3cf67850b135ce8626e43b84313100007a12f51204d",
+    "training.py": "846be29fadcc3aff88dcdec0f91e1f22bd7428ddae3bf89ecd5e5fe6a40c9d9e"
+  },
+  "identity_sha256": "aeb703d0d55c849fb1ad622a4a73e36fc03d9e45bf742efb13c65fd0d88ea9c0",
+  "git_base_commit": "7910fab1ffba3c88b2a5c02924e34d3b44bb6e8c",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "python": "3.13.9",
+  "numpy": "2.3.4",
+  "pandas": "3.0.5",
+  "torch": "2.13.0+cpu",
+  "device": "cpu",
+  "threads": 6,
+  "status": "complete",
+  "elapsed_seconds": 1717.2756910999997
+}

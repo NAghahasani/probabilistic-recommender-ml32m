@@ -1,0 +1,62 @@
+test_bad_rating_values_and_ids_fail (test_data_metrics.DataTests.test_bad_rating_values_and_ids_fail) ... ok
+test_duplicates_missing_metadata_and_columns_fail (test_data_metrics.DataTests.test_duplicates_missing_metadata_and_columns_fail) ... ok
+test_invalid_ratios_fail (test_data_metrics.DataTests.test_invalid_ratios_fail) ... ok
+test_original_rng_and_split_are_preserved (test_data_metrics.DataTests.test_original_rng_and_split_are_preserved) ... ok
+test_singleton_or_ratio_without_training_rows_fails (test_data_metrics.DataTests.test_singleton_or_ratio_without_training_rows_fails) ... ok
+test_unseen_movies_remain_in_all_validation (test_data_metrics.DataTests.test_unseen_movies_remain_in_all_validation) ... ok
+test_bad_ndcg_inputs (test_data_metrics.MetricTests.test_bad_ndcg_inputs) ... ok
+test_broadcasting_is_rejected_instead_of_silently_scored (test_data_metrics.MetricTests.test_broadcasting_is_rejected_instead_of_silently_scored) ... ok
+test_empty_mismatched_nonfinite_arrays_are_rejected (test_data_metrics.MetricTests.test_empty_mismatched_nonfinite_arrays_are_rejected) ... ok
+test_known_regression_and_classification_values (test_data_metrics.MetricTests.test_known_regression_and_classification_values) ... ok
+test_mixed_ties_and_unequal_user_sizes (test_data_metrics.MetricTests.test_mixed_ties_and_unequal_user_sizes) ... ok
+test_ndcg_perfect_and_known_reversed_order (test_data_metrics.MetricTests.test_ndcg_perfect_and_known_reversed_order) ... ok
+test_ties_crossing_cutoff_match_all_permutations (test_data_metrics.MetricTests.test_ties_crossing_cutoff_match_all_permutations) ... ok
+test_zero_gain_user_is_omitted (test_data_metrics.MetricTests.test_zero_gain_user_is_omitted) ... ok
+test_ablation_needs_only_enabled_columns (test_features.MovieFeatureTests.test_ablation_needs_only_enabled_columns) ... ok
+test_dimensions_names_order_and_year_boundaries (test_features.MovieFeatureTests.test_dimensions_names_order_and_year_boundaries) ... ok
+test_duplicate_genre_tokens_are_counted_once (test_features.MovieFeatureTests.test_duplicate_genre_tokens_are_counted_once) ... ok
+test_genres_split_one_unit_of_mass (test_features.MovieFeatureTests.test_genres_split_one_unit_of_mass) ... ok
+test_invalid_catalog_is_rejected (test_features.MovieFeatureTests.test_invalid_catalog_is_rejected) ... ok
+test_metadata_only_and_catalog_order_independent (test_features.MovieFeatureTests.test_metadata_only_and_catalog_order_independent) ... ok
+test_missing_metadata_has_zero_year_and_genre_features (test_features.MovieFeatureTests.test_missing_metadata_has_zero_year_and_genre_features) ... ok
+test_original_notebook_feature_parity (test_features.MovieFeatureTests.test_original_notebook_feature_parity) ... ok
+test_bootstrap_constant_paired_effect (test_large_pipeline.FastRankingTests.test_bootstrap_constant_paired_effect) ... ok
+test_matches_reference_with_ties_and_shuffled_rows (test_large_pipeline.FastRankingTests.test_matches_reference_with_ties_and_shuffled_rows) ... ok
+test_bad_checksum_is_rejected (test_large_pipeline.LargePipelineTests.test_bad_checksum_is_rejected) ... ok
+test_complete_disjoint_reproducible_cached_split (test_large_pipeline.LargePipelineTests.test_complete_disjoint_reproducible_cached_split) ... ok
+test_duplicate_rating_is_rejected (test_large_pipeline.LargePipelineTests.test_duplicate_rating_is_rejected) ... C:\Users\acer\Documents\GitHub\ml-recommender-ch5\large_data.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\acer\\Documents\\GitHub\\ml-recommender-ch5\\.cache\\test-tmp\\899ef53eb2ab4d7f879a07905ecaf05c\\data\\ratings.csv' mode='r' encoding='utf-8'>
+  raise ValueError("Expected unique pairs sorted by userId then movieId")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_minibatch_checkpoint_roundtrip_and_test_independence (test_large_pipeline.LargePipelineTests.test_minibatch_checkpoint_roundtrip_and_test_independence) ...   Packing globally shuffled training observations (once per split)...
+  epoch=1 train_nll=2.46655 val_nll=2.96405 seconds=0.1
+  epoch=2 train_nll=2.38212 val_nll=2.86199 seconds=0.0
+ok
+test_subset_is_explicitly_labelled (test_large_pipeline.LargePipelineTests.test_subset_is_explicitly_labelled) ... ok
+test_temporal_ordering_is_within_each_user (test_large_pipeline.LargePipelineTests.test_temporal_ordering_is_within_each_user) ... ok
+test_training_does_not_read_test_targets (test_large_pipeline.LargePipelineTests.test_training_does_not_read_test_targets) ...   Packing globally shuffled training observations (once per split)...
+  epoch=1 train_nll=2.43197 val_nll=2.99072 seconds=0.0
+  epoch=2 train_nll=2.34534 val_nll=2.86068 seconds=0.0
+  epoch=1 train_nll=2.43197 val_nll=2.99072 seconds=0.0
+  epoch=2 train_nll=2.34534 val_nll=2.86068 seconds=0.0
+ok
+test_binary_confident_mistake_keeps_gradient (test_models_training.ModelTests.test_binary_confident_mistake_keeps_gradient) ... ok
+test_feature_table_is_gathered_by_movie (test_models_training.ModelTests.test_feature_table_is_gathered_by_movie) ... ok
+test_invalid_targets_are_rejected (test_models_training.ModelTests.test_invalid_targets_are_rejected) ... ok
+test_matches_direct_cdf_in_nonextreme_region (test_models_training.ModelTests.test_matches_direct_cdf_in_nonextreme_region) ... ok
+test_narrow_intervals_remain_finite_and_ordered (test_models_training.ModelTests.test_narrow_intervals_remain_finite_and_ordered) ... C:\Users\acer\Documents\GitHub\ml-recommender-ch5\tests\test_models_training.py:59: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  self.assertEqual(float(thresholds[4]), 0)
+ok
+test_ordinal_extreme_wrong_classes_keep_finite_gradients (test_models_training.ModelTests.test_ordinal_extreme_wrong_classes_keep_finite_gradients) ... ok
+test_ordinal_normalizes_and_predictions_stay_in_range (test_models_training.ModelTests.test_ordinal_normalizes_and_predictions_stay_in_range) ... ok
+test_prior_matches_original_formula (test_models_training.ModelTests.test_prior_matches_original_formula) ... ok
+test_anchors_stay_fixed (test_models_training.TrainingTests.test_anchors_stay_fixed) ... ok
+test_invalid_training_data_rejected (test_models_training.TrainingTests.test_invalid_training_data_rejected) ... ok
+test_training_lowers_objective_and_records_history (test_models_training.TrainingTests.test_training_lowers_objective_and_records_history) ... ok
+test_unseen_feature_residuals_remain_zero (test_models_training.TrainingTests.test_unseen_feature_residuals_remain_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 3.758s
+
+OK

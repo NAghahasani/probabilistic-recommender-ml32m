@@ -1,0 +1,27 @@
+{
+  "best_epoch": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "train_online_nll": 1.9179277356017987,
+      "validation_nll": 1.7684143721152614,
+      "seconds": 20.27781529999993,
+      "prior_per_training_row": 0.022352028368463086
+    },
+    {
+      "epoch": 2,
+      "train_online_nll": 1.7400805245100013,
+      "validation_nll": 1.7289449485389927,
+      "seconds": 20.847743700000137,
+      "prior_per_training_row": 0.03041630750728019
+    },
+    {
+      "epoch": 3,
+      "train_online_nll": 1.7057165455622643,
+      "validation_nll": 1.7190855616345742,
+      "seconds": 27.39327819999744,
+      "prior_per_training_row": 0.03342890416879779
+    }
+  ],
+  "epoch_selection_validation_rows": 200000
+}

@@ -1,5 +1,29 @@
-data/
+# Local datasets and MovieLens archives (never commit source observations).
+/data/
+/datasets/
+/ml-*/
+ml-*.zip
+ml-*.zip.*
+ml-*.tar.gz
+ratings.csv
+movies.csv
+tags.csv
+links.csv
+
+# Python environments, bytecode and notebook scratch files.
 venv/
+.venv/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
-*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Regenerable experiment caches, model arrays and per-entity data exports.
+.cache/
+results/**/checkpoints/
+results/**/*.npz
+results/**/feature_schema.json
+results/**/prediction_examples.json
+results/**/results.partial.json

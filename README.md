@@ -1,92 +1,131 @@
-# Probabilistic Recommender System (Matchbox)
+# Chapter 5 Recommender Study - MovieLens 32M
 
-A PyTorch implementation of the probabilistic matrix factorization recommender system from **Chapter 5 ("Making Recommendations")** of *Model-Based Machine Learning* (John Winn et al.), evaluated on the **MovieLens Latest Small** dataset.
+A documented course implementation of the modeling progression in **Chapter 5,
+Making Recommendations**, from *Model-Based Machine Learning* by John Winn et al.
+The study fits binary probit, ordinal probit and metadata-augmented ordinal
+recommenders on the complete user-supplied **MovieLens 32M** dataset.
 
-This project follows an iterative model-based machine learning workflow—starting from exploratory data analysis and a binary preference model, then progressively extending it to ordinal star-rating prediction and feature-augmented cold-start resolution.
+The immediate goal is the professor's chapter project and a narrated video of at
+most 20 minutes. Production deployment is a later phase. Models use **MAP point
+estimation**, not the book's expectation-propagation posterior inference.
 
----
+## Start here
 
-## Repository Structure
+- [Assignment mapping](docs/ASSIGNMENT.md): requested deliverable and chapter coverage.
+- [Mathematical methods](docs/METHODS.md): likelihoods, priors, stable numerics and evaluation.
+- [Reproduction guide](docs/REPRODUCIBILITY.md): complete commands, data and provenance.
+- [Architecture](docs/ARCHITECTURE.md): module responsibilities and data contracts.
+- [Testing](docs/TESTING.md): meaningful numerical and integration checks.
+- [Presentation guide](docs/PRESENTATION_GUIDE.md): a timed English narration scaffold.
+- [Executed results](docs/RESULTS.md): interpretation of the completed 32M study.
+- [Offline report](results/ml32m/report.html): generated tables and figures.
+
+## Repository layout
 
 ```text
 ml-recommender-ch5/
-├── data/                        # MovieLens CSV files (excluded via .gitignore)
-├── data_utils.py                # Reproducible 70/30 per-user train/validation split
-├── metrics.py                   # Accuracy, MAE, and Average NDCG@5 implementations
-├── part1_binary.ipynb           # EDA, binary model, symmetry breaking (2D trait space), evaluation
-├── part2_stars_features.ipynb   # Ordinal star-rating model, cold-start diagnosis, feature model
-├── part1_results.json           # Saved binary model metrics for cross-model comparison
-└── README.md
+  ml-32m/                       # local supplied dataset; excluded from Git
+  large_data.py                 # chunked validation and disk-backed 70/15/15 split
+  data_utils.py                 # validated historical 70/30 small-data helper
+  models.py                     # binary, ordinal and feature-ordinal models
+  features.py                   # deterministic metadata features and ablations
+  training.py                   # stable full-batch reference and scalable mini-batches
+  metrics.py                    # checked reference metrics, including exact tie averaging
+  evaluation.py                 # fast batched inference and large-scale ranking metrics
+  run_experiments.py            # sweeps, validation selection and locked test evaluation
+  reporting.py                  # English HTML report, figures and CSV export
+  part1_binary.ipynb             # EDA, binary model, symmetry and baseline narrative
+  part2_stars_features.ipynb     # ordinal, cold items, metadata and limitations narrative
+  scripts/generate_examples.py  # validation-only illustrative predictions
+  tests/                        # synthetic unit and integration tests
+  docs/                         # English course documentation
+  results/ml32m/                # executed metrics, provenance, histories and figures
+  legacy/                       # original MovieLens Small notebooks and results
+  requirements*.txt             # runtime, recorded versions and optional notebooks
 ```
 
----
+## Install and verify
 
-## Methodology
+From the repository root, on Windows:
 
-All models are trained via **Maximum A Posteriori (MAP)** estimation in PyTorch using Gaussian priors on user/movie biases and latent factors (with trait prior variance $\sigma^2 = 1/\sqrt{T}$ scaled for MAP regularization), evaluated across latent dimensions $T \in \{0, 1, 2, 4, 8, 16\}$.
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -v
+```
 
-1. **Binary Recommender (`part1_binary.ipynb`)**
-   - Binarizes ratings into *Like* ($\ge 3.0$) and *Dislike* ($\le 2.5$) with a probit likelihood.
-   - Demonstrates **symmetry breaking** for $T=2$ by anchoring two reference movies at $(1, 0)$ and $(0, 1)$ to visualize the learned 2D movie trait space.
-   - Highlights why binary accuracy saturates and why ranking metrics (`NDCG@5`) motivate using full star ratings.
+The runtime was checked with Python 3.13. requirements-lock.txt records the exact
+runtime dependency versions used for the delivered Windows study. See the
+reproduction guide for notebook dependencies and portability limits.
 
-2. **Ordinal Star-Rating Recommender (`part2_stars_features.ipynb`)**
-   - Models all 10 half-star rating levels ($0.5$ to $5.0$) using 9 ordered probit thresholds, fixing the $3.0$-star threshold at $0$ to eliminate translation symmetry with user/movie biases.
-   - Evaluates performance using both **MAE** (expected star rating) and **Average NDCG@5**.
+## Run the course experiment
 
-3. **Feature-Augmented Ordinal Model & Cold-Start Resolution (`part2_stars_features.ipynb`)**
-   - Diagnoses the **cold-start problem** by stratifying validation MAE across movie training-rating counts (`0`, `1`, `2–7`, `8+`).
-   - Extracts content features from `movies.csv` (constant term, release-year bins, and normalized multi-hot genres) to predict movie prior means (`traitMean` and `biasMean`), substantially reducing error on unseen and sparsely rated movies.
+Keep ratings.csv, movies.csv, README.txt and checksums.txt in ml-32m/. The official
+archive is approximately 239 MB; extracted ratings.csv is approximately 877 MB.
+No external download or smaller substitute is used by the runner.
 
----
+```powershell
+python -B -u run_experiments.py --data-dir ml-32m --output-dir results/ml32m --epochs 3 --batch-size 262144 --threads 6
+python scripts/generate_examples.py --output-dir results/ml32m
+python scripts/polish_figures.py --output-dir results/ml32m
+python scripts/summarize_results.py
+python scripts/build_notebooks.py
+python scripts/verify_artifacts.py
+```
 
-## Experimental Results
+The first preparation verifies checksums and creates disk-backed caches. The full
+run evaluates T in {0,1,2,4,8,16}, metadata ablations and an anchored 2D illustration.
+The recorded three-epoch budget is explicit; longer training uses a new output
+directory. Every included model visits every training observation each epoch.
 
-### Model Comparison on Seen Validation Movies (`val_seen_df`)
+To resume an interrupted **identical** run, append --resume. An incompatible
+configuration or source fingerprint is rejected. Use a fresh output directory
+for any new configuration. Local checkpoints are excluded from Git but are
+created during the run; the JSON metrics and report remain inspectable without
+loading them. The full-data run is complete only when its manifest says complete.
 
-| Latent Traits ($T$) | Binary Accuracy | Binary NDCG@5 | Star-Rating MAE | Star-Rating NDCG@5 | Star + Features MAE | Star + Features NDCG@5 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0** | 0.8357 | 0.8508 | 0.6584 | 0.8601 | 0.6559 | 0.8585 |
-| **1** | 0.8356 | **0.8550** | 0.6564 | 0.8695 | 0.6492 | 0.8691 |
-| **2** | 0.8350 | 0.8514 | 0.6586 | 0.8716 | 0.6454 | 0.8766 |
-| **4** | 0.8339 | 0.8544 | 0.6544 | 0.8749 | 0.6367 | 0.8796 |
-| **8** | **0.8374** | 0.8515 | 0.6501 | **0.8766** | **0.6329** | **0.8849** |
-| **16** | 0.8364 | 0.8515 | **0.6489** | 0.8697 | 0.6377 | 0.8791 |
+To regenerate the report from completed artifacts:
 
-### Cold-Start Resolution on All Validation Movies (`val_all_df`, $T = 16$)
+```powershell
+python reporting.py results/ml32m
+```
 
-| Training Ratings per Movie | Validation Samples | MAE (Without Features) | MAE (With Features) | Improvement |
-| :---: | :---: | :---: | :---: | :---: |
-| **0** | 1,322 | 0.8068 | **0.7190** | -0.0878 |
-| **1** | 1,051 | 0.7745 | **0.7102** | -0.0643 |
-| **2–7** | 4,653 | 0.6896 | **0.6703** | -0.0193 |
-| **8+** | 23,498 | 0.6353 | **0.6280** | -0.0073 |
+The current notebooks explain and display saved 32M artifacts. The original
+small-data notebooks are preserved under legacy/ and are never silently mixed
+with new results.
 
-### Key Takeaways
-- **Ordinal over Binary:** Moving from binary like/dislike to full ordinal star ratings improved peak `NDCG@5` from `0.8550` to `0.8766`.
-- **Content Features Solve Cold Start:** Incorporating release year and genre priors improved overall peak performance (`MAE: 0.6329`, `NDCG@5: 0.8849` at $T=8$) and delivered the largest gains on unseen movies (`0` training ratings: `0.8068` $\rightarrow$ `0.7190`).
+## Git contents
 
----
+Git includes source code, tests, English documentation, executed notebooks and
+the compact experiment evidence described in [results/README.md](results/README.md).
+Raw datasets and archives, caches, model arrays, per-entity ID/feature mappings
+and individual prediction JSON exports stay local through .gitignore. Aggregate
+metrics.csv exports are intentionally tracked; they are experiment summaries.
+The notebooks and offline report can be read without the local dataset or weights.
 
-## Setup & Usage
+## Scientific scope
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/NAghahasani/ml-recommender-ch5.git](https://github.com/NAghahasani/ml-recommender-ch5.git)
-   cd ml-recommender-ch5
-   ```
+- Seeded per-user 70/15/15 train/validation/test split; dimension selection uses
+  validation NDCG@5, and test is evaluated after selection is locked.
+- NDCG uses linear star gains, exact predicted-score tie averaging, and each
+  user's held-out rated candidates. It is not full-catalog retrieval evaluation.
+- MAE of expected ratings, MAE of medians, RMSE, binary accuracy, NLL, Brier score
+  and reliability diagrams provide complementary views.
+- Cold-item strata use training counts only and report both rating and movie counts.
+- A paired user bootstrap describes test-user sampling uncertainty conditional on
+  one fitted seed and split. It is not a repeated-training confidence guarantee.
+- MAP priors, threshold assumptions, limited epoch budget and differences from
+  the book are documented. No claim of convergence or exact EP reproduction is made.
 
-2. **Download the dataset:**
-   Download the [MovieLens Latest Small](https://grouplens.org/datasets/movielens/) dataset (`ml-latest-small.zip`), extract it, and place `ratings.csv` and `movies.csv` inside a `data/` directory at the repository root.
+## References and dataset terms
 
-3. **Create a virtual environment and install dependencies:**
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   pip install numpy pandas matplotlib scipy jupyter
-   pip install torch --index-url [https://download.pytorch.org/whl/cpu](https://download.pytorch.org/whl/cpu)
-   ```
+- [Model-Based Machine Learning, Chapter 5](https://www.mbmlbook.com/Recommender.html).
+- [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/).
+- F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets: History
+  and Context*. ACM TiiS 5(4), 19. DOI: [10.1145/2827872](https://doi.org/10.1145/2827872).
 
-4. **Run the notebooks in order:**
-   - Open and execute `part1_binary.ipynb` (generates `part1_results.json` and EDA/binary plots).
-   - Open and execute `part2_stars_features.ipynb` (trains the ordinal and feature-augmented models and reproduces all comparison plots).
+The supplied ml-32m/README.txt (also preserved as docs/DATASET_README.txt) contains the dataset's research-use conditions,
+including its commercial-use restriction. Dataset terms must be resolved before
+any later commercial product. This repository does not grant a new data license.
