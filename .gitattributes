@@ -1,0 +1,16 @@
+# Preserve exact executable bytes used by recorded source fingerprints.
+*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.md text eol=lf
+*.ipynb text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.png binary
+*.npz binary
+# The verbatim upstream README uses seven '=' characters as a heading underline.
+docs/DATASET_README.txt conflict-marker-size=32

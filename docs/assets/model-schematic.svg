@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-label="Generative model schematic for the feature ordinal recommender">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="1100" height="560" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#0f172a"><text x="40" y="42" font-size="24" font-weight="bold">From metadata and preferences to an observed rating</text><text x="40" y="70" font-size="14" fill="#64748b">Generative-model schematic; training estimates MAP parameters, not EP posteriors</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M 300 180 L 425 285"/><path d="M 800 180 L 675 285"/><path d="M 550 330 L 550 385"/><path d="M 300 420 L 425 420"/><path d="M 800 420 L 675 420"/><path d="M 550 455 L 550 500"/><path d="M 585 160 L 800 160"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="70" y="120" width="230" height="95" rx="14" fill="#ede9fe" stroke="#7c3aed"/><text x="185" y="151" font-size="18">User preferences p</text><text x="185" y="179" font-size="14">Gaussian prior</text><text x="185" y="200" font-size="14">and user bias b</text>
+<rect x="355" y="120" width="230" height="95" rx="14" fill="#ecfdf5" stroke="#059669"/><text x="470" y="151" font-size="18">Known movie metadata x</text><text x="470" y="179" font-size="14">Constant, year, genres</text><text x="470" y="200" font-size="14">No rating labels</text>
+<rect x="800" y="120" width="250" height="95" rx="14" fill="#e0f2fe" stroke="#0284c7"/><text x="925" y="151" font-size="18">Movie traits q = W x + delta</text><text x="925" y="179" font-size="14">Gaussian residual prior</text><text x="925" y="200" font-size="14">and movie bias c</text>
+<rect x="425" y="265" width="250" height="65" rx="14" fill="#f8fafc" stroke="#475569"/><text x="550" y="293" font-size="18">Affinity: b + c + p dot q</text><text x="550" y="316" font-size="14">Biases plus latent interaction</text>
+<rect x="70" y="385" width="230" height="70" rx="14" fill="#f8fafc" stroke="#475569"/><text x="185" y="414" font-size="18">Normal noise</text><text x="185" y="439" font-size="14">epsilon ~ Normal(0, 1)</text>
+<rect x="425" y="385" width="250" height="70" rx="14" fill="#e0f2fe" stroke="#0284c7"/><text x="550" y="414" font-size="18">Noisy affinity</text><text x="550" y="439" font-size="14">Compare with ordered boundaries</text>
+<rect x="800" y="385" width="250" height="70" rx="14" fill="#f8fafc" stroke="#475569"/><text x="925" y="414" font-size="18">Nine ordered thresholds</text><text x="925" y="439" font-size="14">Three-star boundary fixed at zero</text>
+<rect x="425" y="500" width="250" height="48" rx="14" fill="#0f172a"/><text x="550" y="531" font-size="18" fill="white">Observed half-star rating</text>
+</g></svg>

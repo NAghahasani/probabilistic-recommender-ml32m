@@ -1,0 +1,622 @@
+{
+  "validation": {
+    "binary": [
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.8974849950426516,
+        "accuracy": 0.8488006433472424,
+        "brier": 0.11040346324443817,
+        "nll": 0.3569043424324541,
+        "traits": 0,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9020880014276921,
+        "accuracy": 0.8532380046797007,
+        "brier": 0.10704942792654037,
+        "nll": 0.34593164219999695,
+        "traits": 1,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.906617588900843,
+        "accuracy": 0.8565810124556057,
+        "brier": 0.10445094853639603,
+        "nll": 0.33777930070664824,
+        "traits": 2,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9085507490243498,
+        "accuracy": 0.8588647421094622,
+        "brier": 0.10283579677343369,
+        "nll": 0.33306898285802633,
+        "traits": 4,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9107835869429606,
+        "accuracy": 0.861115734691114,
+        "brier": 0.10123135894536972,
+        "nll": 0.32840379405398773,
+        "traits": 8,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9120831204525455,
+        "accuracy": 0.862058732433319,
+        "brier": 0.10059225559234619,
+        "nll": 0.3266304137876664,
+        "traits": 16,
+        "best_epoch": 3
+      }
+    ],
+    "ordinal": [
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9029586289547048,
+        "accuracy": 0.8465064973522298,
+        "brier": 0.11415216326713562,
+        "nll": 1.7913152235096004,
+        "mae": 0.6495259404182434,
+        "median_mae": 0.6291742324829102,
+        "rmse": 0.855648398399353,
+        "traits": 0,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9073393562881498,
+        "accuracy": 0.8520958209851861,
+        "brier": 0.11043569445610046,
+        "nll": 1.7712400110490583,
+        "mae": 0.6337046027183533,
+        "median_mae": 0.6130481362342834,
+        "rmse": 0.8367504477500916,
+        "traits": 1,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9148271489081297,
+        "accuracy": 0.8550502354624547,
+        "brier": 0.10802024602890015,
+        "nll": 1.7526082603165967,
+        "mae": 0.6213828921318054,
+        "median_mae": 0.6005630493164062,
+        "rmse": 0.8211027979850769,
+        "traits": 2,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9194679822607492,
+        "accuracy": 0.8574802190492772,
+        "brier": 0.10600317269563675,
+        "nll": 1.7382564662661208,
+        "mae": 0.6120253205299377,
+        "median_mae": 0.5909360647201538,
+        "rmse": 0.8084050416946411,
+        "traits": 4,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.924780827928174,
+        "accuracy": 0.8600991848256443,
+        "brier": 0.10401470214128494,
+        "nll": 1.7214976831720168,
+        "mae": 0.6011848449707031,
+        "median_mae": 0.5796120762825012,
+        "rmse": 0.794858992099762,
+        "traits": 8,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9281313277895067,
+        "accuracy": 0.8621754379699444,
+        "brier": 0.10236980766057968,
+        "nll": 1.7083091381447248,
+        "mae": 0.5930032730102539,
+        "median_mae": 0.5710635781288147,
+        "rmse": 0.7840825319290161,
+        "traits": 16,
+        "best_epoch": 3
+      }
+    ],
+    "feature_ordinal": [
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9028290599227762,
+        "accuracy": 0.8465664444584746,
+        "brier": 0.11409872770309448,
+        "nll": 1.7905722185524402,
+        "mae": 0.6484647393226624,
+        "median_mae": 0.6285155415534973,
+        "rmse": 0.8553771376609802,
+        "traits": 0,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9056758145515065,
+        "accuracy": 0.8485308813691409,
+        "brier": 0.1129695400595665,
+        "nll": 1.7847996343095809,
+        "mae": 0.6440674662590027,
+        "median_mae": 0.6244249939918518,
+        "rmse": 0.8499755263328552,
+        "traits": 1,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9126988572575364,
+        "accuracy": 0.8535260483994229,
+        "brier": 0.1091083288192749,
+        "nll": 1.7586629525445814,
+        "mae": 0.6255296468734741,
+        "median_mae": 0.6050540208816528,
+        "rmse": 0.8268687725067139,
+        "traits": 2,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9188618367985181,
+        "accuracy": 0.8566458488648421,
+        "brier": 0.10655766725540161,
+        "nll": 1.7402183358002157,
+        "mae": 0.6131329536437988,
+        "median_mae": 0.5924345850944519,
+        "rmse": 0.8109120726585388,
+        "traits": 4,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9245784950906062,
+        "accuracy": 0.8601414879254411,
+        "brier": 0.10388702154159546,
+        "nll": 1.71918619122505,
+        "mae": 0.5994282364845276,
+        "median_mae": 0.5782409906387329,
+        "rmse": 0.7935867309570312,
+        "traits": 8,
+        "best_epoch": 3
+      },
+      {
+        "rows": 4704147,
+        "users": 200948,
+        "ndcg5": 0.9282395377748375,
+        "accuracy": 0.8625185394929198,
+        "brier": 0.10206353664398193,
+        "nll": 1.7041571084206413,
+        "mae": 0.5899079442024231,
+        "median_mae": 0.5685146450996399,
+        "rmse": 0.781457245349884,
+        "traits": 16,
+        "best_epoch": 3
+      }
+    ]
+  },
+  "test": {
+    "binary": {
+      "rows": 4977509,
+      "users": 200948,
+      "ndcg5": 0.9049482963066044,
+      "accuracy": 0.8633256112645904,
+      "brier": 0.09977611154317856,
+      "nll": 0.32460567697014187,
+      "traits": 16
+    },
+    "ordinal": {
+      "rows": 4977509,
+      "users": 200948,
+      "ndcg5": 0.92213181623253,
+      "accuracy": 0.8634357064949556,
+      "brier": 0.10160466283559799,
+      "nll": 1.7081030601736038,
+      "mae": 0.5954577922821045,
+      "median_mae": 0.5732743144035339,
+      "rmse": 0.7868644595146179,
+      "traits": 16
+    },
+    "ordinal_all": {
+      "rows": 4981701,
+      "users": 200948,
+      "ndcg5": 0.9221226693002301,
+      "accuracy": 0.8633115476019135,
+      "brier": 0.10168428719043732,
+      "nll": 1.7083586032410774,
+      "mae": 0.5956102609634399,
+      "median_mae": 0.5734030604362488,
+      "rmse": 0.7870408296585083
+    },
+    "feature_ordinal": {
+      "rows": 4977509,
+      "users": 200948,
+      "ndcg5": 0.9223787438252142,
+      "accuracy": 0.8636836216669824,
+      "brier": 0.10132232308387756,
+      "nll": 1.7037824284952805,
+      "mae": 0.5921311378479004,
+      "median_mae": 0.5705077648162842,
+      "rmse": 0.7841054201126099,
+      "traits": 16
+    },
+    "feature_ordinal_all": {
+      "rows": 4981701,
+      "users": 200948,
+      "ndcg5": 0.9223710982941151,
+      "accuracy": 0.86353195424615,
+      "brier": 0.10141079127788544,
+      "nll": 1.7040315502511807,
+      "mae": 0.5922500491142273,
+      "median_mae": 0.5706448554992676,
+      "rmse": 0.7842849493026733
+    }
+  },
+  "selection": {
+    "binary": {
+      "traits": 16,
+      "criterion": "validation_seen_ndcg5",
+      "best_epoch": 3
+    },
+    "ordinal": {
+      "traits": 16,
+      "criterion": "validation_seen_ndcg5",
+      "best_epoch": 3
+    },
+    "feature_ordinal": {
+      "traits": 16,
+      "criterion": "validation_seen_ndcg5",
+      "best_epoch": 3
+    }
+  },
+  "cold_start": {
+    "ordinal": [
+      {
+        "bucket": "0",
+        "rows": 4192,
+        "movies": 3746,
+        "mae": 0.7766199707984924
+      },
+      {
+        "bucket": "1",
+        "rows": 4369,
+        "movies": 3634,
+        "mae": 0.7342212200164795
+      },
+      {
+        "bucket": "2-7",
+        "rows": 20253,
+        "movies": 12858,
+        "mae": 0.7153180241584778
+      },
+      {
+        "bucket": "8+",
+        "rows": 4952887,
+        "movies": 29028,
+        "mae": 0.5948452949523926
+      }
+    ],
+    "feature_ordinal": [
+      {
+        "bucket": "0",
+        "rows": 4192,
+        "movies": 3746,
+        "mae": 0.7334027886390686
+      },
+      {
+        "bucket": "1",
+        "rows": 4369,
+        "movies": 3634,
+        "mae": 0.684380292892456
+      },
+      {
+        "bucket": "2-7",
+        "rows": 20253,
+        "movies": 12858,
+        "mae": 0.6654925346374512
+      },
+      {
+        "bucket": "8+",
+        "rows": 4952887,
+        "movies": 29028,
+        "mae": 0.5917498469352722
+      }
+    ]
+  },
+  "baselines": {
+    "validation_seen": {
+      "global_mean": {
+        "mae": 0.837173975977973,
+        "rmse": 1.0585208473039958,
+        "ndcg5": 0.8404456090471617
+      },
+      "shrunk_movie_mean": {
+        "mae": 0.739938484309951,
+        "rmse": 0.9592952239262494,
+        "ndcg5": 0.9033663426377261
+      },
+      "always_like": {
+        "accuracy": 0.8207160618067421
+      },
+      "train_like_probability": {
+        "probability": 0.8211305798868562,
+        "brier": 0.14714137952441278
+      }
+    },
+    "test_seen": {
+      "global_mean": {
+        "mae": 0.8390468752987962,
+        "rmse": 1.0590512865597979,
+        "ndcg5": 0.8282048486771387
+      },
+      "shrunk_movie_mean": {
+        "mae": 0.7412642632086063,
+        "rmse": 0.9603151089534768,
+        "ndcg5": 0.8958969309591985
+      },
+      "always_like": {
+        "accuracy": 0.8233005706267934
+      },
+      "train_like_probability": {
+        "probability": 0.8211305798868562,
+        "brier": 0.14548144989220116
+      }
+    }
+  },
+  "ablations": {
+    "constant_only": {
+      "rows": 4704147,
+      "users": 200948,
+      "ndcg5": 0.9267924096182186,
+      "accuracy": 0.8609388694698529,
+      "brier": 0.10325848311185837,
+      "nll": 1.7126268835207819,
+      "mae": 0.5956947803497314,
+      "median_mae": 0.5740988850593567,
+      "rmse": 0.7885848879814148,
+      "traits": 16,
+      "feature_dim": 1,
+      "partition": "validation_seen"
+    },
+    "constant_year": {
+      "rows": 4704147,
+      "users": 200948,
+      "ndcg5": 0.9271357578945563,
+      "accuracy": 0.8613344778553902,
+      "brier": 0.10298952460289001,
+      "nll": 1.7104332371355522,
+      "mae": 0.5940051674842834,
+      "median_mae": 0.572627067565918,
+      "rmse": 0.7871208786964417,
+      "traits": 16,
+      "feature_dim": 16,
+      "partition": "validation_seen"
+    },
+    "constant_genres": {
+      "rows": 4704147,
+      "users": 200948,
+      "ndcg5": 0.9281159121832956,
+      "accuracy": 0.8620393877997435,
+      "brier": 0.10234983265399933,
+      "nll": 1.7058230003796164,
+      "mae": 0.5913168787956238,
+      "median_mae": 0.5698459148406982,
+      "rmse": 0.7829602360725403,
+      "traits": 16,
+      "feature_dim": 20,
+      "partition": "validation_seen"
+    },
+    "constant_year_genres": {
+      "rows": 4704147,
+      "users": 200948,
+      "ndcg5": 0.9282395377748375,
+      "accuracy": 0.8625185394929198,
+      "brier": 0.10206353664398193,
+      "nll": 1.7041571084206413,
+      "mae": 0.5899079442024231,
+      "median_mae": 0.5685146450996399,
+      "rmse": 0.781457245349884,
+      "traits": 16,
+      "best_epoch": 3,
+      "feature_dim": 35,
+      "partition": "validation_seen"
+    }
+  },
+  "calibration": [
+    {
+      "lower": 0.0,
+      "count": 49309,
+      "predicted": 0.05331459268927574,
+      "observed": 0.04581313756109432
+    },
+    {
+      "lower": 0.1,
+      "count": 67376,
+      "predicted": 0.15219929814338684,
+      "observed": 0.13221325100926146
+    },
+    {
+      "lower": 0.2,
+      "count": 87409,
+      "predicted": 0.2524438500404358,
+      "observed": 0.23081147250283152
+    },
+    {
+      "lower": 0.30000000000000004,
+      "count": 115087,
+      "predicted": 0.3521270751953125,
+      "observed": 0.3335911093346772
+    },
+    {
+      "lower": 0.4,
+      "count": 153872,
+      "predicted": 0.4525250792503357,
+      "observed": 0.4365966517625039
+    },
+    {
+      "lower": 0.5,
+      "count": 213370,
+      "predicted": 0.5530089139938354,
+      "observed": 0.5408445423442846
+    },
+    {
+      "lower": 0.6000000000000001,
+      "count": 310475,
+      "predicted": 0.653477132320404,
+      "observed": 0.6518882357677752
+    },
+    {
+      "lower": 0.7000000000000001,
+      "count": 493056,
+      "predicted": 0.7542864680290222,
+      "observed": 0.7568227544132918
+    },
+    {
+      "lower": 0.8,
+      "count": 915561,
+      "predicted": 0.8561009168624878,
+      "observed": 0.8632543325895271
+    },
+    {
+      "lower": 0.9,
+      "count": 2571994,
+      "predicted": 0.9601791501045227,
+      "observed": 0.9641387188306038
+    }
+  ],
+  "uncertainty": {
+    "ordinal_minus_binary": {
+      "mean_after_minus_before": 0.017183519925925546,
+      "ci95": [
+        0.0169395789314209,
+        0.017422146988525237
+      ],
+      "unit": "user",
+      "users": 200948,
+      "draws": 1000,
+      "seed": 42
+    },
+    "feature_ordinal_minus_ordinal": {
+      "mean_after_minus_before": 0.00024692759268412425,
+      "ci95": [
+        8.758301218118341e-05,
+        0.0004117146823603766
+      ],
+      "unit": "user",
+      "users": 200948,
+      "draws": 1000,
+      "seed": 42
+    }
+  },
+  "anchors": [
+    {
+      "movie_id": 4848,
+      "title": "Mulholland Drive (2001)",
+      "coordinates": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "movie_id": 50,
+      "title": "Usual Suspects, The (1995)",
+      "coordinates": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "cold_start_fixed_traits": {
+    "traits": 16,
+    "ordinal": [
+      {
+        "bucket": "0",
+        "rows": 4192,
+        "movies": 3746,
+        "mae": 0.7766199707984924
+      },
+      {
+        "bucket": "1",
+        "rows": 4369,
+        "movies": 3634,
+        "mae": 0.7342212200164795
+      },
+      {
+        "bucket": "2-7",
+        "rows": 20253,
+        "movies": 12858,
+        "mae": 0.7153180241584778
+      },
+      {
+        "bucket": "8+",
+        "rows": 4952887,
+        "movies": 29028,
+        "mae": 0.5948452949523926
+      }
+    ],
+    "feature_ordinal": [
+      {
+        "bucket": "0",
+        "rows": 4192,
+        "movies": 3746,
+        "mae": 0.7334027886390686
+      },
+      {
+        "bucket": "1",
+        "rows": 4369,
+        "movies": 3634,
+        "mae": 0.684380292892456
+      },
+      {
+        "bucket": "2-7",
+        "rows": 20253,
+        "movies": 12858,
+        "mae": 0.6654925346374512
+      },
+      {
+        "bucket": "8+",
+        "rows": 4952887,
+        "movies": 29028,
+        "mae": 0.5917498469352722
+      }
+    ]
+  },
+  "elapsed_seconds": 1717.2756910999997,
+  "notes": [
+    "All source observations used unless manifest explicitly marks a subset.",
+    "MAP point estimates; not EP posterior inference.",
+    "Per-user random rating completion is not a future-deployment evaluation.",
+    "NDCG uses linear star gains and held-out rated candidates only.",
+    "Dimension selection maximizes complete seen-validation NDCG; epoch selection minimizes NLL on a fixed validation subsample.",
+    "Bootstrap intervals reflect test-user sampling conditional on this seed and split, not training-seed uncertainty.",
+    "Ablations are descriptive validation analyses; the locked test comparisons are not reselected afterward."
+  ]
+}
