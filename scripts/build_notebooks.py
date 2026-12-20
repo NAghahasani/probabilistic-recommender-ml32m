@@ -75,11 +75,8 @@ def part1():
 
 This notebook explains the executed **MovieLens 32M** study. It reads versioned
 experiment artifacts; it does not silently retrain 32 million observations.
-Run `python run_experiments.py --help` for training options. See
-`docs/ASSIGNMENT.md`, `docs/METHODS.md` and `docs/REPRODUCIBILITY.md`.
+Run `python run_experiments.py --help` for training options. 
 
-The goal is to explain model assumptions, evaluation and limitations in a
-20-minute video. Add the real team members to the recorded introduction.
 """),
         code(SETUP),
         markdown("""## 1. Understand the observations

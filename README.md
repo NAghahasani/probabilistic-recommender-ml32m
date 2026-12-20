@@ -1,70 +1,95 @@
-# Chapter 5 Recommender Study - MovieLens 32M
+# Probabilistic Recommender System (Matchbox) — MovieLens 32M
 
-A documented course implementation of the modeling progression in **Chapter 5,
-Making Recommendations**, from *Model-Based Machine Learning* by John Winn et al.
-The study fits binary probit, ordinal probit and metadata-augmented ordinal
-recommenders on the complete user-supplied **MovieLens 32M** dataset.
+A scalable PyTorch implementation and empirical study of the probabilistic
+recommender progression from **Chapter 5 (*Making Recommendations*)** of
+*Model-Based Machine Learning* (John Winn et al.). This repository evaluates
+binary probit, ordinal probit, and metadata-augmented ordinal matrix
+factorization models on the full **MovieLens 32M** benchmark (32,000,204
+ratings, 200,948 users, 87,585 catalog movies).
 
-The immediate goal is the professor's chapter project and a narrated video of at
-most 20 minutes. Production deployment is a later phase. Models use **MAP point
-estimation**, not the book's expectation-propagation posterior inference.
+All models are trained using scalable mini-batch **Maximum A Posteriori (MAP)**
+estimation with Gaussian priors rather than the textbook's full
+Expectation Propagation (EP) posterior inference; this approximation and its
+implications are documented explicitly throughout the analysis.
 
-## Start here
+## Key Results (Locked Test Set, MovieLens 32M)
 
-- [Assignment mapping](docs/ASSIGNMENT.md): requested deliverable and chapter coverage.
-- [Mathematical methods](docs/METHODS.md): likelihoods, priors, stable numerics and evaluation.
-- [Reproduction guide](docs/REPRODUCIBILITY.md): complete commands, data and provenance.
+Models were tuned over latent dimensions $T \in \{0, 1, 2, 4, 8, 16\}$ on a
+seeded per-user 70/15/15 split (22.31M train / 4.71M validation / 4.98M test).
+Best dimensions were selected strictly via validation `NDCG@5` before
+evaluating on the locked test partition.
+
+| Model | Selected $T$ | Accuracy | Expected MAE | Median MAE | RMSE | NDCG@5 | Brier |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Always-Like Baseline | — | 0.82330 | — | — | — | — | — |
+| Binary Probit | 16 | 0.86333 | — | — | — | 0.90495 | 0.09978 |
+| Ordinal Probit | 16 | 0.86344 | 0.59546 | 0.57327 | 0.78686 | 0.92213 | 0.10160 |
+| Metadata-Augmented Ordinal | 16 | **0.86368** | **0.59213** | **0.57051** | **0.78411** | **0.92238** | 0.10132 |
+
+### Cold-Start Item Analysis (All Test Ratings, $T = 16$)
+
+| Train Ratings per Movie | Test Ratings | Distinct Movies | Plain Ordinal MAE | Metadata Ordinal MAE | Delta (MAE) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **0** | 4,192 | 3,746 | 0.77662 | **0.73340** | -0.04322 |
+| **1** | 4,369 | 3,634 | 0.73422 | **0.68438** | -0.04984 |
+| **2–7** | 20,253 | 12,858 | 0.71532 | **0.66549** | -0.04983 |
+| **8+** | 4,952,887 | 29,028 | 0.59485 | **0.59175** | -0.00310 |
+
+## Documentation
+
+- [Mathematical methods](docs/METHODS.md): likelihoods, priors, numerically stable objectives, and evaluation protocols.
+- [Executed results](docs/RESULTS.md): full validation sweeps, ablations, paired user-bootstrap intervals, and limitations.
 - [Architecture](docs/ARCHITECTURE.md): module responsibilities and data contracts.
-- [Testing](docs/TESTING.md): meaningful numerical and integration checks.
-- [Presentation guide](docs/PRESENTATION_GUIDE.md): a timed English narration scaffold.
-- [Executed results](docs/RESULTS.md): interpretation of the completed 32M study.
-- [Offline report](results/ml32m/report.html): generated tables and figures.
+- [Reproducibility guide](docs/REPRODUCIBILITY.md): end-to-end commands, checksums, and provenance verification.
+- [Testing](docs/TESTING.md): unit and integration verification checks.
+- [Offline HTML report](results/ml32m/report.html): generated summary tables and diagnostic figures.
 
-## Repository layout
+## Repository Layout
 
 ```text
-ml-recommender-ch5/
-  ml-32m/                       # local supplied dataset; excluded from Git
-  large_data.py                 # chunked validation and disk-backed 70/15/15 split
-  data_utils.py                 # validated historical 70/30 small-data helper
-  models.py                     # binary, ordinal and feature-ordinal models
-  features.py                   # deterministic metadata features and ablations
-  training.py                   # stable full-batch reference and scalable mini-batches
-  metrics.py                    # checked reference metrics, including exact tie averaging
-  evaluation.py                 # fast batched inference and large-scale ranking metrics
-  run_experiments.py            # sweeps, validation selection and locked test evaluation
-  reporting.py                  # English HTML report, figures and CSV export
-  part1_binary.ipynb             # EDA, binary model, symmetry and baseline narrative
-  part2_stars_features.ipynb     # ordinal, cold items, metadata and limitations narrative
-  scripts/generate_examples.py  # validation-only illustrative predictions
-  tests/                        # synthetic unit and integration tests
-  docs/                         # English course documentation
-  results/ml32m/                # executed metrics, provenance, histories and figures
-  legacy/                       # original MovieLens Small notebooks and results
-  requirements*.txt             # runtime, recorded versions and optional notebooks
+.
+├── ml-32m/                       # Local MovieLens 32M dataset (excluded from Git)
+├── large_data.py                 # Chunked validation and disk-backed 70/15/15 split
+├── data_utils.py                 # Reproducible 70/30 small-data helper
+├── models.py                     # Binary, ordinal, and feature-ordinal PyTorch models
+├── features.py                   # Deterministic metadata features (year bins, genres) & ablations
+├── training.py                   # Full-batch reference and scalable mini-batch trainers
+├── metrics.py                    # Reference metrics, including exact tie-averaged NDCG@5
+├── evaluation.py                 # Batched inference and large-scale ranking evaluation
+├── run_experiments.py            # Dimension sweeps, validation selection, and locked test runs
+├── reporting.py                  # HTML report, figures, and CSV summary generator
+├── part1_binary.ipynb            # EDA, binary model, symmetry breaking, and calibration analysis
+├── part2_stars_features.ipynb    # Ordinal stars, cold-start diagnosis, ablations, and limitations
+├── scripts/                      # Artifact verification, figure polishing, and notebook builders
+├── tests/                        # Synthetic unit and integration test suite
+├── docs/                         # Methodology, architecture, reproducibility, and results docs
+├── results/ml32m/                # Executed metrics, manifests, histories, and figures
+├── legacy/                       # Initial MovieLens Latest Small notebooks and baseline results
+└── requirements*.txt             # Runtime, locked versions, and optional notebook dependencies
 ```
 
-## Install and verify
+## Installation and Verification
 
-From the repository root, on Windows:
+From the repository root (Windows PowerShell):
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch --index-url [https://download.pytorch.org/whl/cpu](https://download.pytorch.org/whl/cpu)
 python -m pip install -r requirements.txt
 python -B -m unittest discover -s tests -v
 ```
 
-The runtime was checked with Python 3.13. requirements-lock.txt records the exact
-runtime dependency versions used for the delivered Windows study. See the
-reproduction guide for notebook dependencies and portability limits.
+The runtime was verified on Python 3.13. `requirements-lock.txt` records the
+exact dependency versions used to produce the benchmark artifacts. See
+[docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for notebook dependencies
+and environment details.
 
-## Run the course experiment
+## Running the Benchmark
 
-Keep ratings.csv, movies.csv, README.txt and checksums.txt in ml-32m/. The official
-archive is approximately 239 MB; extracted ratings.csv is approximately 877 MB.
-No external download or smaller substitute is used by the runner.
+Download and extract the official [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/)
+archive (~239 MB; extracted `ratings.csv` ~877 MB) so that `ratings.csv`,
+`movies.csv`, `README.txt`, and `checksums.txt` reside in `ml-32m/`.
 
 ```powershell
 python -B -u run_experiments.py --data-dir ml-32m --output-dir results/ml32m --epochs 3 --batch-size 262144 --threads 6
@@ -75,57 +100,73 @@ python scripts/build_notebooks.py
 python scripts/verify_artifacts.py
 ```
 
-The first preparation verifies checksums and creates disk-backed caches. The full
-run evaluates T in {0,1,2,4,8,16}, metadata ablations and an anchored 2D illustration.
-The recorded three-epoch budget is explicit; longer training uses a new output
-directory. Every included model visits every training observation each epoch.
+The initial pass verifies input MD5 checksums and constructs disk-backed split
+caches. The full suite sweeps $T \in \{0, 1, 2, 4, 8, 16\}$, runs metadata
+ablations (`constant`, `year`, `genres`, combined), and fits a separate
+anchored 2D model for symmetry-breaking visualization. Every model processes
+all training observations in each epoch.
 
-To resume an interrupted **identical** run, append --resume. An incompatible
-configuration or source fingerprint is rejected. Use a fresh output directory
-for any new configuration. Local checkpoints are excluded from Git but are
-created during the run; the JSON metrics and report remain inspectable without
-loading them. The full-data run is complete only when its manifest says complete.
-
-To regenerate the report from completed artifacts:
+- Append `--resume` to continue an interrupted **identical** run (incompatible
+  configs or source fingerprints are rejected).
+- Use a fresh `--output-dir` for different epoch budgets or hyperparameters.
+- To regenerate only the HTML report and tables from completed artifacts:
 
 ```powershell
 python reporting.py results/ml32m
 ```
 
-The current notebooks explain and display saved 32M artifacts. The original
-small-data notebooks are preserved under legacy/ and are never silently mixed
-with new results.
+## Repository Contents & Artifact Policy
 
-## Git contents
+Git tracks source code, automated tests, documentation, executed notebooks, and
+compact scientific evidence as detailed in [results/README.md](results/README.md).
+The initial exploratory implementation on MovieLens Latest Small is archived
+separately under [legacy/](legacy/) and is never mixed with the 32M benchmark
+results.
 
-Git includes source code, tests, English documentation, executed notebooks and
-the compact experiment evidence described in [results/README.md](results/README.md).
-Raw datasets and archives, caches, model arrays, per-entity ID/feature mappings
-and individual prediction JSON exports stay local through .gitignore. Aggregate
-metrics.csv exports are intentionally tracked; they are experiment summaries.
-The notebooks and offline report can be read without the local dataset or weights.
+Raw datasets, disk caches, model checkpoints, NPZ arrays, per-entity ID/feature
+mappings, and per-user prediction exports remain local via `.gitignore`.
+Committed notebooks and the offline HTML report can be inspected directly
+without downloading the dataset or checkpoints.
 
-## Scientific scope
+## Scientific Scope & Limitations
 
-- Seeded per-user 70/15/15 train/validation/test split; dimension selection uses
-  validation NDCG@5, and test is evaluated after selection is locked.
-- NDCG uses linear star gains, exact predicted-score tie averaging, and each
-  user's held-out rated candidates. It is not full-catalog retrieval evaluation.
-- MAE of expected ratings, MAE of medians, RMSE, binary accuracy, NLL, Brier score
-  and reliability diagrams provide complementary views.
-- Cold-item strata use training counts only and report both rating and movie counts.
-- A paired user bootstrap describes test-user sampling uncertainty conditional on
-  one fitted seed and split. It is not a repeated-training confidence guarantee.
-- MAP priors, threshold assumptions, limited epoch budget and differences from
-  the book are documented. No claim of convergence or exact EP reproduction is made.
+- **Evaluation protocol:** Seeded per-user 70/15/15 split; latent dimension is
+  selected on complete seen-validation `NDCG@5`, and test metrics are computed
+  once after locking all choices.
+- **Ranking metric scope:** `NDCG@5` uses linear star gains with exact
+  predicted-score tie averaging over each user's held-out rated items (observed
+  rating completion, not full-catalog retrieval).
+- **Complementary metrics:** Reports expected-star MAE, predictive-median MAE,
+  RMSE, binary accuracy, NLL, Brier score, and test reliability (calibration)
+  curves.
+- **Cold-start scope:** Item strata use training-count buckets only (`0`, `1`,
+  `2–7`, `8+`) for known users and catalog items with metadata; new-user cold
+  start is out of scope.
+- **Uncertainty bounds:** Paired user-bootstrap intervals capture test-user
+  sampling variability conditional on a single fitted seed and split, not
+  retraining variance across seeds.
+- **Inference & budget:** Uses MAP point estimation (no epistemic posterior
+  variance) under an explicit 3-epoch CPU budget; no claim of full convergence
+  or exact EP reproduction is made.
 
-## References and dataset terms
+## References & Dataset Terms
 
-- [Model-Based Machine Learning, Chapter 5](https://www.mbmlbook.com/Recommender.html).
-- [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/).
-- F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets: History
-  and Context*. ACM TiiS 5(4), 19. DOI: [10.1145/2827872](https://doi.org/10.1145/2827872).
+- John Winn, Christopher M. Bishop, Thomas Diethe, John Guiver, and Yordan Zaykov.
+  [*Model-Based Machine Learning*, Chapter 5: Making Recommendations](https://www.mbmlbook.com/Recommender.html).
+- [MovieLens 32M Dataset (GroupLens)](https://grouplens.org/datasets/movielens/32m/).
+- F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets:
+  History and Context*. ACM TiiS 5(4), 19. DOI: [10.1145/2827872](https://doi.org/10.1145/2827872).
 
-The supplied ml-32m/README.txt (also preserved as docs/DATASET_README.txt) contains the dataset's research-use conditions,
-including its commercial-use restriction. Dataset terms must be resolved before
-any later commercial product. This repository does not grant a new data license.
+MovieLens 32M is governed by GroupLens's research-use terms (preserved in
+`docs/DATASET_README.txt`), including restrictions on commercial use. This
+repository contains source code and aggregate experimental summaries only and
+does not redistribute or re-license the dataset.
+
+## Contributors
+
+- **Narjes Aghahasani** ([@NAghahasani](https://github.com/NAghahasani))
+- **Mohammad Javad [Last Name]** ([@mjavadzare](https://github.com/mjavadzare))
+
+## License
+
+This project's source code is released under the [MIT License](LICENSE).

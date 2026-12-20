@@ -107,6 +107,3 @@ Validation and test use the same floor-rounded per-user protocol, but the remain
 
 Total experiment elapsed time: **28.6 minutes**. See the generated report, metrics.csv, histories and manifests for auditable values.
 
-## Suggested final spoken conclusion
-
-Our experiment demonstrates the chapter's progression from binary preferences to ordinal stars and metadata-dependent priors on a much larger benchmark. We report the observed gains and any failures relative to baselines, retain an untouched final test, and document the approximation and compute limits. The next scientific steps are additional training budgets, repeated seeds and a chronological sensitivity study. Production design follows after the course video is recorded and submitted.
