@@ -165,7 +165,7 @@ does not redistribute or re-license the dataset.
 ## Contributors
 
 - **Narjes Aghahasani** ([@NAghahasani](https://github.com/NAghahasani))
-- **Mohammad Javad [Last Name]** ([@mjavadzare](https://github.com/mjavadzare))
+- **Mohammad Javad zare** ([@mjavadzare](https://github.com/mjavadzare))
 
 ## License
 
